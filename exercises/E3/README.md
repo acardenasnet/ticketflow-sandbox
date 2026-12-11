@@ -1,5 +1,7 @@
 # E3. Tests first (level 1)
 
+[← All exercises](../README.md) · [Repository README](../../README.md)
+
 Pick the variant that matches your role.
 
 ## Developer variant: "reopen ticket" endpoint with TDD (`submit/E3-dev`)

@@ -1,8 +1,23 @@
 # TicketFlow sandbox
 
 Template repository for certifying the use of Claude Code across the software development lifecycle.
-Each person creates their own **private** copy with **Use this template**, solves the exercises in `exercises/`
+Each person creates their own **private** copy with **Use this template**, solves the exercises
 and submits them with a `submit/<exercise>` tag. A certifier then grades the submission with GitHub Actions.
+
+> **Start here: the exercise instructions live in [`exercises/`](exercises/README.md).**
+> Read [`exercises/README.md`](exercises/README.md) first for the rules and how to submit, then open each exercise.
+
+## Exercises
+
+| Exercise | Level | Topic | Variant | Instructions |
+| --- | --- | --- | --- | --- |
+| E1 | 1 | Fix a bug using plan mode | Common | [exercises/E1](exercises/E1/README.md) |
+| E2 | 1 | Context: CLAUDE.md and rules | Common | [exercises/E2](exercises/E2/README.md) |
+| E3 | 1 | TDD (dev) or API test suite (tester) | dev / tester | [exercises/E3](exercises/E3/README.md) |
+| E4 | 1 | Safe refactoring (dev) or stable e2e (tester) | dev / tester | [exercises/E4](exercises/E4/README.md) |
+
+Suggested order: set up your environment ([Getting started](#getting-started)), then do E1 to E4 in order.
+Exercises E5 to E12 (levels 2 and 3) will be published after the pilot.
 
 ## What is here
 
@@ -12,7 +27,7 @@ and submits them with a `submit/<exercise>` tag. A certifier then grades the sub
 | `frontend/` | JavaScript UI (React + Vite), tests with Vitest and e2e with Playwright |
 | `.claude/` | Shared Claude Code configuration: permissions, hook, rules, `/spec` and `/test-plan` skills, `code-reviewer` subagent |
 | `.mcp.json` | Playwright MCP server for the project |
-| `exercises/` | Exercise statements E1 to E4 (level 1) |
+| `exercises/` | **Exercise instructions** E1 to E4 (level 1): [start here](exercises/README.md) |
 | `docs/` | Specs, ADRs, test plans and your learning log |
 | `notifier-dotnet/` | Placeholder for the optional .NET exercise |
 
@@ -45,6 +60,6 @@ Check that Claude sees the repo configuration with `/skills`, `/agents`, `/hooks
 
 1. Create your copy as **private**, so nobody can copy your solutions.
 2. In your copy, go to **Settings > Collaborators** and add the certifier account with read access.
-3. Push the exercise tag (see `exercises/README.md`) and let your certifier know.
+3. Push the exercise tag (see [How to submit](exercises/README.md)) and let your certifier know.
 
 The grader, hidden tests and reference solutions live in a separate private repository, for certifiers only.

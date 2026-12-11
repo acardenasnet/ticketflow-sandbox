@@ -1,5 +1,7 @@
 # E2. Project context: CLAUDE.md and rules (level 1, common)
 
+[← All exercises](../README.md) · [Repository README](../../README.md)
+
 ## Context
 The root `CLAUDE.md` is nearly empty, so Claude does not know how tests are run,
 how errors are handled or how tables are changed.

@@ -1,5 +1,7 @@
 # E4. Safe changes (level 1)
 
+[← All exercises](../README.md) · [Repository README](../../README.md)
+
 ## Developer variant: refactor the report (`submit/E4-dev`)
 
 `backend/src/main/java/com/ticketflow/report/ReportService.java` works, but it has a method of almost 100 lines.
