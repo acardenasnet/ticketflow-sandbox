@@ -1,0 +1,17 @@
+{
+  "name": "TicketFlow sandbox",
+  "image": "mcr.microsoft.com/devcontainers/java:21",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" },
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/dotnet:2": { "version": "8.0" },
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "postCreateCommand": "curl -fsSL https://claude.ai/install.sh | bash && cd frontend && npm ci",
+  "forwardPorts": [8080, 5173],
+  "customizations": {
+    "vscode": {
+      "extensions": ["anthropic.claude-code", "vscjava.vscode-java-pack"]
+    }
+  }
+}
