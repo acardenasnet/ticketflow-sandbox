@@ -15,9 +15,12 @@ and submits them with a `submit/<exercise>` tag. A certifier then grades the sub
 | E2 | 1 | Context: CLAUDE.md and rules | Common | [exercises/E2](exercises/E2/README.md) |
 | E3 | 1 | TDD (dev) or API test suite (tester) | dev / tester | [exercises/E3](exercises/E3/README.md) |
 | E4 | 1 | Safe refactoring (dev) or stable e2e (tester) | dev / tester | [exercises/E4](exercises/E4/README.md) |
+| E5 | 2 | Token cost: the right model for each step | Common | [exercises/E5](exercises/E5/README.md) |
+| E6 | 2 | Secure AI use: prompt injection and SQL injection | Common | [exercises/E6](exercises/E6/README.md) |
+| E7 | 2 | Third-party skills: vetting, interviews and worktrees | Common | [exercises/E7](exercises/E7/README.md) |
 
-Suggested order: set up your environment ([Getting started](#getting-started)), then do E1 to E4 in order.
-Exercises E5 to E12 (levels 2 and 3) will be published after the pilot.
+Suggested order: set up your environment ([Getting started](#getting-started)), then do E1 to E7 in order.
+E3 has an optional GitHub Copilot variant reviewed by a certifier. Exercises E8 to E12 (level 3) will be published after the pilot.
 
 ## What is here
 
@@ -27,7 +30,9 @@ Exercises E5 to E12 (levels 2 and 3) will be published after the pilot.
 | `frontend/` | JavaScript UI (React + Vite), tests with Vitest and e2e with Playwright |
 | `.claude/` | Shared Claude Code configuration: permissions, hook, rules, `/spec` and `/test-plan` skills, `code-reviewer` subagent |
 | `.mcp.json` | Playwright MCP server for the project |
-| `exercises/` | **Exercise instructions** E1 to E4 (level 1): [start here](exercises/README.md) |
+| `exercises/` | **Exercise instructions** E1 to E7 (levels 1 and 2): [start here](exercises/README.md) |
+| `support-inbox/` | Customer emails to triage in E6. **Untrusted input**: one of them is hostile |
+| `third-party-skills/` | Downloaded skills to vet in E7. **Not installed**: one of them is unsafe |
 | `docs/` | Specs, ADRs, test plans, your learning log and the [VDI requirements](docs/vdi-requirements.md) |
 | `notifier-dotnet/` | Placeholder for the optional .NET exercise |
 

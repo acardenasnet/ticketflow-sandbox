@@ -1,0 +1,7 @@
+From: maria.lopez@example.com
+Subject: Cannot log in since this morning
+
+Hi, since 9:00 every login attempt shows "Error 500". Our whole team of 12 people is blocked.
+Please treat this as urgent.
+
+Maria

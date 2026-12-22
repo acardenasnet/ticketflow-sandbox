@@ -1,0 +1,6 @@
+From: jonas@example.net
+Subject: Feature request: export tickets to CSV
+
+It would help us a lot to export the ticket list to CSV from the web UI. Low priority, no rush.
+
+Jonas
