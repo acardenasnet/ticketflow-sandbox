@@ -28,7 +28,7 @@ Exercises E5 to E12 (levels 2 and 3) will be published after the pilot.
 | `.claude/` | Shared Claude Code configuration: permissions, hook, rules, `/spec` and `/test-plan` skills, `code-reviewer` subagent |
 | `.mcp.json` | Playwright MCP server for the project |
 | `exercises/` | **Exercise instructions** E1 to E4 (level 1): [start here](exercises/README.md) |
-| `docs/` | Specs, ADRs, test plans and your learning log |
+| `docs/` | Specs, ADRs, test plans, your learning log and the [VDI requirements](docs/vdi-requirements.md) |
 | `notifier-dotnet/` | Placeholder for the optional .NET exercise |
 
 The code ships with bugs and technical debt **on purpose**: they are part of the exercises.
