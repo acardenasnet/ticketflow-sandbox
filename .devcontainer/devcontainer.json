@@ -1,17 +1,35 @@
 {
   "name": "TicketFlow sandbox",
-  "dockerComposeFile": ["../docker-compose.yml", "compose.yml"],
+  "dockerComposeFile": [
+    "../docker-compose.yml",
+    "compose.yml"
+  ],
   "service": "dev",
-  "runServices": ["dev", "db"],
+  "runServices": [
+    "dev",
+    "db"
+  ],
   "workspaceFolder": "/workspace",
   "remoteUser": "vscode",
   "postCreateCommand": "cd frontend && npm ci && cd ../backend && ./mvnw -q -B dependency:go-offline",
   "postStartCommand": "sudo /usr/local/share/firewall/init-firewall.sh",
   "waitFor": "postStartCommand",
-  "forwardPorts": [8080, 5173],
+  "forwardPorts": [
+    8080,
+    5173
+  ],
   "customizations": {
     "vscode": {
-      "extensions": ["anthropic.claude-code", "vscjava.vscode-java-pack"]
+      "extensions": [
+        "anthropic.claude-code",
+        "vscjava.vscode-java-pack"
+      ]
+    },
+    "jetbrains": {
+      "backend": "IntelliJ",
+      "plugins": [
+        "com.anthropic.code.plugin"
+      ]
     }
   }
 }

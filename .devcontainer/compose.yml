@@ -20,6 +20,8 @@ services:
       DB_URL: jdbc:postgresql://localhost:5432/ticketflow
       DB_USER: ticketflow
       DB_PASSWORD: ticketflow
+      # Loads the synthetic demo data (backend/src/main/resources/db/demo) on top of the 4 seed tickets
+      FLYWAY_LOCATIONS: classpath:db/migration,classpath:db/demo
       CLAUDE_CONFIG_DIR: /home/vscode/.claude   # keeps the sign-in in the claude-config volume
       DISABLE_AUTOUPDATER: "1"
       DISABLE_TELEMETRY: "1"

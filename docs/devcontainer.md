@@ -20,18 +20,49 @@ reach a short list of hosts.
 - An egress firewall (`.devcontainer/init-firewall.sh`), adapted from the
   [Claude Code reference devcontainer](https://code.claude.com/docs/en/devcontainer). Each time the container starts it
   drops all outgoing traffic except: loopback, DNS, the host network (IDE port forwarding), GitHub's IP ranges and the
-  hosts in `.devcontainer/allowed-domains.txt` (Anthropic, Maven Central, npm, the VS Code marketplace and, optionally,
-  GitHub Copilot).
+  hosts in `.devcontainer/allowed-domains.txt` (Anthropic, Maven Central, npm, the VS Code marketplace, the JetBrains
+  backend and plugin hosts and, optionally, GitHub Copilot).
 - No Docker-in-Docker and no general `sudo`: the `vscode` user may only run the firewall script with `sudo`,
   so neither the person nor Claude Code can turn the firewall off from inside the container.
 
 ## How to open it
 
-1. Install Docker (Docker Desktop, Rancher Desktop or Docker Engine on Linux/WSL 2) and VS Code with the
-   **Dev Containers** extension, or IntelliJ IDEA with Dev Containers support.
-2. Open the repository and choose **Reopen in Container**. The first build takes a few minutes.
-3. When the terminal shows `Firewall ready`, run `claude` and sign in. The sign-in is kept in a Docker volume,
+Install Docker first (Docker Desktop, Rancher Desktop or Docker Engine on Linux/WSL 2).
+
+### IntelliJ IDEA
+
+1. Clone your copy of the sandbox. In IntelliJ, open `.devcontainer/devcontainer.json` and click the
+   **Create Dev Container and Mount Sources** icon in the gutter, or use
+   **File > Remote Development > Dev Containers > New Dev Container** with your repository.
+2. IntelliJ builds the container and installs its backend inside it. `devcontainer.json` asks for the IntelliJ backend
+   and the Claude Code plugin (`customizations.jetbrains`).
+3. Check that the Claude Code plugin is installed under **Settings > Plugins (Host)**. In remote development
+   it must be on the container side, not only on your laptop. If it is missing, install it there from the Marketplace.
+4. Open the integrated terminal. When it is ready, run `claude` and sign in. The sign-in is kept in a Docker volume,
    so it survives rebuilds.
+5. Run the backend with the **Backend with demo data** run configuration (`.run/`), or `cd backend && ./mvnw spring-boot:run`.
+
+### VS Code
+
+1. Install the **Dev Containers** extension.
+2. Open the repository and choose **Reopen in Container**. The first build takes a few minutes.
+3. When the terminal shows `Firewall ready`, run `claude` and sign in.
+
+## Demo data
+
+The repository has two sets of synthetic data:
+
+| Set | Where | When it loads |
+| --- | --- | --- |
+| Seed: 4 tickets (ids 1 to 4) | `backend/src/main/resources/db/migration/V2__seed_tickets.sql` | Always, including tests. The exercises and the grader depend on it: do not change it |
+| Demo: 32 tickets (ids 1001 to 1032) | `backend/src/main/resources/db/demo/R__demo_tickets.sql` | When `FLYWAY_LOCATIONS` includes `classpath:db/demo`. The devcontainer sets it, so the data appears as soon as the backend starts |
+
+The demo tickets mix every status, priority and assignee, with dates relative to the moment they load, so the list,
+the search, the SLA flags and the report all have something to show. Tests never load them: they use the 4 seed tickets.
+
+- To reload the demo data with fresh dates, run `docker compose down -v` on your laptop and reopen the container.
+- Outside the container: `FLYWAY_LOCATIONS=classpath:db/migration,classpath:db/demo ./mvnw spring-boot:run`.
+- To run without it inside the container: `FLYWAY_LOCATIONS=classpath:db/migration ./mvnw spring-boot:run` on an empty database.
 
 The first start downloads the npm and Maven dependencies before the firewall turns on. After that, adding a new
 dependency still works because Maven Central and npm are on the allowlist.

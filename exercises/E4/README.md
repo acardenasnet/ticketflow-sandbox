@@ -22,6 +22,10 @@ create a ticket and see it in the list, search by text, resolve a ticket and see
 Suggested steps: connect the Playwright MCP server (already in `.mcp.json`) so Claude can explore the UI,
 and ask for tests that select by role or `data-testid`.
 
+The devcontainer loads 32 demo tickets on top of the 4 seed tickets, and the grader does the same.
+Make your tests create the data they need and find it by its own title or id, instead of counting rows
+or depending on demo tickets: other runs create tickets too.
+
 Done when:
 - There are at least 3 new tests besides the smoke test.
 - The suite passes 3 times in a row in CI (`--repeat-each=3`), against the real backend with PostgreSQL.

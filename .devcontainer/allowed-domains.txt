@@ -24,6 +24,16 @@ registry.npmjs.org
 ?az764295.vo.msecnd.net
 ?main.vscode-cdn.net
 
+# JetBrains IDE backend and plugins (IntelliJ IDEA Dev Containers). Not from official documentation:
+# confirm with IT and check the IDE log if the backend does not download.
+?download.jetbrains.com
+?download-cdn.jetbrains.com
+?cache-redirector.jetbrains.com
+?plugins.jetbrains.com
+?downloads.marketplace.jetbrains.com
+?account.jetbrains.com
+?data.services.jetbrains.com
+
 # GitHub Copilot (optional E3 variant)
 ?api.githubcopilot.com
 ?api.individual.githubcopilot.com

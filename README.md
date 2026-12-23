@@ -48,7 +48,7 @@ curl -fsSL https://claude.ai/install.sh | bash      # macOS, Linux, WSL
 
 # 2. Local database and backend
 docker compose up -d db
-cd backend && ./mvnw spring-boot:run
+cd backend && ./mvnw spring-boot:run              # add FLYWAY_LOCATIONS=classpath:db/migration,classpath:db/demo for 32 demo tickets
 
 # 3. Frontend (another terminal)
 cd frontend && npm ci && npm run dev               # http://localhost:5173
@@ -57,9 +57,9 @@ cd frontend && npm ci && npm run dev               # http://localhost:5173
 claude
 ```
 
-**No VDI?** Open the repo in the devcontainer instead (**Reopen in Container** in VS Code or IntelliJ).
+**No VDI?** Open the repo in the devcontainer instead, from IntelliJ IDEA (Dev Containers) or VS Code (**Reopen in Container**).
 It includes JDK 21, Node 22, .NET 8, Playwright Chromium, PostgreSQL and Claude Code, with an egress firewall
-that only allows the hosts the exercises need. See [docs/devcontainer.md](docs/devcontainer.md).
+that only allows the hosts the exercises need, and it loads synthetic demo data. See [docs/devcontainer.md](docs/devcontainer.md).
 
 Check that Claude sees the repo configuration with `/skills`, `/agents`, `/hooks` and `/mcp`.
 

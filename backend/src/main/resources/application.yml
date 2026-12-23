@@ -4,6 +4,9 @@ spring:
     username: ${DB_USER:ticketflow}
     password: ${DB_PASSWORD:ticketflow}
   flyway:
-    locations: classpath:db/migration
+    # The devcontainer adds classpath:db/demo (synthetic demo data). Tests use src/test/resources/application.yml.
+    locations: ${FLYWAY_LOCATIONS:classpath:db/migration}
+    # A database that once loaded the demo data still starts without it
+    ignore-migration-patterns: "*:missing"
 server:
   port: 8080
