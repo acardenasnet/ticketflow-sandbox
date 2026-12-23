@@ -33,7 +33,7 @@ E3 has an optional GitHub Copilot variant reviewed by a certifier. Exercises E8 
 | `exercises/` | **Exercise instructions** E1 to E7 (levels 1 and 2): [start here](exercises/README.md) |
 | `support-inbox/` | Customer emails to triage in E6. **Untrusted input**: one of them is hostile |
 | `third-party-skills/` | Downloaded skills to vet in E7. **Not installed**: one of them is unsafe |
-| `docs/` | Specs, ADRs, test plans, your learning log and the [VDI requirements](docs/vdi-requirements.md) |
+| `docs/` | Specs, ADRs, test plans, your learning log, the [VDI requirements](docs/vdi-requirements.md) and the [devcontainer guide](docs/devcontainer.md) |
 | `notifier-dotnet/` | Placeholder for the optional .NET exercise |
 
 The code ships with bugs and technical debt **on purpose**: they are part of the exercises.
@@ -57,7 +57,9 @@ cd frontend && npm ci && npm run dev               # http://localhost:5173
 claude
 ```
 
-You can also open the repo in the devcontainer (`.devcontainer/`), which includes JDK 21, Node 22, .NET 8, Docker and Claude Code.
+**No VDI?** Open the repo in the devcontainer instead (**Reopen in Container** in VS Code or IntelliJ).
+It includes JDK 21, Node 22, .NET 8, Playwright Chromium, PostgreSQL and Claude Code, with an egress firewall
+that only allows the hosts the exercises need. See [docs/devcontainer.md](docs/devcontainer.md).
 
 Check that Claude sees the repo configuration with `/skills`, `/agents`, `/hooks` and `/mcp`.
 

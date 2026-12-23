@@ -1,0 +1,33 @@
+# Hosts the devcontainer may reach over the network (one per line).
+# GitHub's own IP ranges are added from https://api.github.com/meta, so github.com is not listed here.
+# A line starting with "?" is optional: the firewall starts even if it does not resolve.
+# After editing, rebuild the container or run: sudo /usr/local/share/firewall/init-firewall.sh
+
+# Claude Code (https://code.claude.com/docs/en/network-config)
+api.anthropic.com
+claude.ai
+claude.com
+platform.claude.com
+?sso.claude.com
+?statsig.anthropic.com
+?http-intake.logs.us5.datadoghq.com
+
+# Package registries (backend, frontend, npx MCP servers)
+repo.maven.apache.org
+repo1.maven.org
+registry.npmjs.org
+
+# VS Code server and extensions
+?marketplace.visualstudio.com
+?vscode.blob.core.windows.net
+?update.code.visualstudio.com
+?az764295.vo.msecnd.net
+?main.vscode-cdn.net
+
+# GitHub Copilot (optional E3 variant)
+?api.githubcopilot.com
+?api.individual.githubcopilot.com
+?api.business.githubcopilot.com
+?api.enterprise.githubcopilot.com
+?copilot-proxy.githubusercontent.com
+?copilot-telemetry.githubusercontent.com

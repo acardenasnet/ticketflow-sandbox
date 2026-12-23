@@ -1,7 +1,7 @@
 # VDI requirements
 
 What each virtual desktop (VDI) needs to run the TicketFlow sandbox exercises with Claude Code.
-Hand this page to IT.
+Hand this page to IT. Without a VDI, the sandbox can run in its devcontainer instead: see [devcontainer.md](devcontainer.md).
 
 ## 1. Licenses and accounts (per person)
 

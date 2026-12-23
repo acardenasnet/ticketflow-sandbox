@@ -1,0 +1,38 @@
+# Used by devcontainer.json together with ../docker-compose.yml (which defines the db service).
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: sleep infinity
+    # Shares the network of db, so the database is at localhost:5432 as in .env.example,
+    # and the firewall applies to everything the container sends out.
+    network_mode: service:db
+    depends_on:
+      - db
+    cap_add:
+      - NET_ADMIN   # only to set up the firewall; the vscode user cannot use it without sudo
+      - NET_RAW
+    volumes:
+      - ..:/workspace:cached
+      - claude-config:/home/vscode/.claude
+    environment:
+      DB_URL: jdbc:postgresql://localhost:5432/ticketflow
+      DB_USER: ticketflow
+      DB_PASSWORD: ticketflow
+      CLAUDE_CONFIG_DIR: /home/vscode/.claude   # keeps the sign-in in the claude-config volume
+      DISABLE_AUTOUPDATER: "1"
+      DISABLE_TELEMETRY: "1"
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+
+  db:
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ticketflow"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  claude-config:
+  pgdata:

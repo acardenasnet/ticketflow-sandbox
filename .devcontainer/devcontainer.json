@@ -1,13 +1,13 @@
 {
   "name": "TicketFlow sandbox",
-  "image": "mcr.microsoft.com/devcontainers/java:21",
-  "features": {
-    "ghcr.io/devcontainers/features/node:1": { "version": "22" },
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
-    "ghcr.io/devcontainers/features/dotnet:2": { "version": "8.0" },
-    "ghcr.io/devcontainers/features/github-cli:1": {}
-  },
-  "postCreateCommand": "curl -fsSL https://claude.ai/install.sh | bash && cd frontend && npm ci",
+  "dockerComposeFile": ["../docker-compose.yml", "compose.yml"],
+  "service": "dev",
+  "runServices": ["dev", "db"],
+  "workspaceFolder": "/workspace",
+  "remoteUser": "vscode",
+  "postCreateCommand": "cd frontend && npm ci && cd ../backend && ./mvnw -q -B dependency:go-offline",
+  "postStartCommand": "sudo /usr/local/share/firewall/init-firewall.sh",
+  "waitFor": "postStartCommand",
   "forwardPorts": [8080, 5173],
   "customizations": {
     "vscode": {
