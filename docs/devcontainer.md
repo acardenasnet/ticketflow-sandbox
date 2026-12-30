@@ -40,7 +40,15 @@ Install Docker first (Docker Desktop, Rancher Desktop or Docker Engine on Linux/
    it must be on the container side, not only on your laptop. If it is missing, install it there from the Marketplace.
 4. Open the integrated terminal. When it is ready, run `claude` and sign in. The sign-in is kept in a Docker volume,
    so it survives rebuilds.
-5. Run the backend with the **Backend with demo data** run configuration (`.run/`), or `cd backend && ./mvnw spring-boot:run`.
+5. Start the app from two container terminals, then open http://localhost:5173 on your laptop:
+
+   ```bash
+   cd /workspace/backend && ./mvnw spring-boot:run    # terminal 1
+   cd /workspace/frontend && npm run dev              # terminal 2
+   ```
+
+   To start only the backend from the IDE, select **Backend with demo data** in the run configurations list of the
+   toolbar and click **Run**. IntelliJ reads it from the `.run/` folder, which is not a command to run in the terminal.
 
 ### VS Code
 
