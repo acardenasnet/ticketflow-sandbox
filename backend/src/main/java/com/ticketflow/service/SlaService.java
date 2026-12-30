@@ -39,8 +39,7 @@ public class SlaService {
     /** true if the ticket breached (or is already breaching) its SLA. */
     public boolean isBreached(Ticket ticket) {
         Instant reference = ticket.resolvedAt() != null ? ticket.resolvedAt() : Instant.now(clock);
-        Instant due = dueAt(ticket);
-        return !reference.isBefore(due);
+        return reference.isAfter(dueAt(ticket));
     }
 
     public Duration remaining(Ticket ticket) {
