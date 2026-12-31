@@ -7,6 +7,7 @@ services:
       context: .devcontainer
       dockerfile: Dockerfile
     command: sleep infinity
+    init: true   # cleans up finished processes; otherwise Vite believes that a dev server you closed is still running
     # Shares the network of db, so the database is at localhost:5432 as in .env.example,
     # and the firewall applies to everything the container sends out.
     network_mode: service:db
@@ -28,6 +29,9 @@ services:
       DISABLE_AUTOUPDATER: "1"
       DISABLE_TELEMETRY: "1"
       PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      # Playwright MCP looks for Google Chrome with a window by default: use the Chromium of the image, without a display
+      PLAYWRIGHT_MCP_BROWSER: chromium
+      PLAYWRIGHT_MCP_HEADLESS: "true"
 
   db:
     volumes:
