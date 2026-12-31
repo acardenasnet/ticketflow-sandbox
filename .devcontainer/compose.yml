@@ -1,8 +1,10 @@
 # Used by devcontainer.json together with ../docker-compose.yml (which defines the db service).
+# Relative paths here start at the repository root, not at .devcontainer/: Compose resolves them from the folder
+# of the first file in "dockerComposeFile".
 services:
   dev:
     build:
-      context: .
+      context: .devcontainer
       dockerfile: Dockerfile
     command: sleep infinity
     # Shares the network of db, so the database is at localhost:5432 as in .env.example,
@@ -14,7 +16,7 @@ services:
       - NET_ADMIN   # only to set up the firewall; the vscode user cannot use it without sudo
       - NET_RAW
     volumes:
-      - ..:/workspace:cached
+      - .:/workspace:cached
       - claude-config:/home/vscode/.claude
     environment:
       DB_URL: jdbc:postgresql://localhost:5432/ticketflow
