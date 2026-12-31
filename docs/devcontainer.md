@@ -31,24 +31,69 @@ Install Docker first (Docker Desktop, Rancher Desktop or Docker Engine on Linux/
 
 ### IntelliJ IDEA
 
-1. Clone your copy of the sandbox. In IntelliJ, open `.devcontainer/devcontainer.json` and click the
-   **Create Dev Container and Mount Sources** icon in the gutter, or use
-   **File > Remote Development > Dev Containers > New Dev Container** with your repository.
-2. IntelliJ builds the container and installs its backend inside it. `devcontainer.json` asks for the IntelliJ backend
-   and the Claude Code plugin (`customizations.jetbrains`).
-3. Check that the Claude Code plugin is installed under **Settings > Plugins (Host)**. In remote development
-   it must be on the container side, not only on your laptop. If it is missing, install it there from the Marketplace.
-4. Open the integrated terminal. When it is ready, run `claude` and sign in. The sign-in is kept in a Docker volume,
-   so it survives rebuilds.
-5. Start the app from two container terminals, then open http://localhost:5173 on your laptop:
+Checked against the JetBrains documentation for IntelliJ IDEA 2026.3 (December 2026). The linked pages include screenshots.
+
+**Before you start**
+
+- Docker is running. JetBrains says Colima [is not supported yet](https://www.jetbrains.com/help/idea/prerequisites-for-dev-containers.html).
+- The **Docker** and **Dev Containers** plugins are enabled in **Settings > Plugins**. Without them the option in step 2 does not appear.
+- Port 5432 is free on your laptop. Stop any other PostgreSQL that uses it.
+
+**Steps**
+
+1. Clone your copy of the sandbox and open the folder in IntelliJ.
+2. Open `.devcontainer/devcontainer.json` **in the editor**. The option is not in a menu: click the **Create Dev Container** icon
+   (a cube) in the left gutter, next to the line numbers, and select **Create Dev Container and Mount Sources…**.
+   See the [screenshots](https://www.jetbrains.com/help/idea/start-dev-container-inside-ide.html).
+
+   No icon? Go to the IntelliJ home screen and use **Connect to Remote > Dev Containers > New Dev Container**, choose the local
+   project and enter the path to `devcontainer.json`
+   ([screenshots](https://www.jetbrains.com/help/idea/start-dev-container-from-welcome-screen.html)).
+   Avoid the option that clones from Git: it can break the relative paths of Docker Compose
+   ([limitations](https://www.jetbrains.com/help/idea/dev-container-limitations.html)).
+3. Follow the build in the **Services** window. The first one takes several minutes. If a **Connect** button appears when it ends, click it.
+4. The project opens in one of two ways, and both work for the exercises:
+   - **In the same IDE** (native mode, the default in recent versions): there is no backend to download.
+   - **In a separate client window** (remote development): IntelliJ installs its backend inside the container.
+
+   You can switch in **Settings > Advanced Settings > Dev Containers > Open devcontainer projects natively**
+   ([details](https://www.jetbrains.com/help/idea/open-project-with-dev-container-natively.html)).
+5. Open the integrated terminal and check that you are inside the container:
+
+   ```bash
+   pwd                                  # /workspace
+   curl -m 5 https://example.com        # must fail: the firewall is on
+   claude                               # sign in the first time
+   ```
+
+   The sign-in is kept in a Docker volume, so it survives rebuilds. The Claude Code plugin for JetBrains is optional.
+   With the separate client window, install it in **Settings > Plugins (Host)**, not on the laptop side
+   ([Claude Code docs](https://code.claude.com/docs/en/jetbrains#remote-development)).
+6. Start the app from two container terminals and leave both open:
 
    ```bash
    cd /workspace/backend && ./mvnw spring-boot:run    # terminal 1
    cd /workspace/frontend && npm run dev              # terminal 2
    ```
 
+   Then open http://localhost:5173 in the browser of your laptop. You should see 36 tickets.
+
    To start only the backend from the IDE, select **Backend with demo data** in the run configurations list of the
    toolbar and click **Run**. IntelliJ reads it from the `.run/` folder, which is not a command to run in the terminal.
+
+**If something fails**
+
+| Symptom | Cause and fix |
+| --- | --- |
+| `failed to read dockerfile` | Your copy is older than the fix. Get the latest `.devcontainer/` from the template |
+| `port is already allocated` (5432) | Another PostgreSQL is using the port. Stop it and try again |
+| `localhost:5173` sends no data | The frontend is not running. Port 5173 is the frontend and 8080 is the backend: check both terminals |
+| `Found another Vite dev process` | A container created before `init: true` was added to `compose.yml`. Recreate the container |
+| `./run: No such file or directory` | There is no such script. Use the commands in step 6 |
+| Maven or npm cannot connect after a while | The host changed its IP address. Run `sudo /usr/local/share/firewall/init-firewall.sh` |
+| The firewall script itself times out | Remove the `dev` and `db` containers in **Services > Docker** and create the dev container again. Your files, database and sign-in are kept |
+
+To apply changes in `.devcontainer/`, create the dev container again from the same gutter icon so that the image is rebuilt.
 
 ### VS Code
 
@@ -68,7 +113,14 @@ The repository has two sets of synthetic data:
 The demo tickets mix every status, priority and assignee, with dates relative to the moment they load, so the list,
 the search, the SLA flags and the report all have something to show. Tests never load them: they use the 4 seed tickets.
 
-- To reload the demo data with fresh dates, run `docker compose down -v` on your laptop and reopen the container.
+- To reload the demo data with fresh dates, delete the database volume on your laptop and reopen the container. This also
+  deletes the tickets you created:
+
+  ```bash
+  docker compose -f docker-compose.yml -f .devcontainer/compose.yml down
+  docker volume ls | grep pgdata                   # shows the exact name
+  docker volume rm ticketflow-sandbox_pgdata
+  ```
 - Outside the container: `FLYWAY_LOCATIONS=classpath:db/migration,classpath:db/demo ./mvnw spring-boot:run`.
 - To run without it inside the container: `FLYWAY_LOCATIONS=classpath:db/migration ./mvnw spring-boot:run` on an empty database.
 
@@ -77,8 +129,12 @@ dependency still works because Maven Central and npm are on the allowlist.
 
 ## Changing the allowlist
 
-Edit `.devcontainer/allowed-domains.txt` and run `sudo /usr/local/share/firewall/init-firewall.sh`, or rebuild.
-Hosts are resolved to IP addresses when the firewall starts; if a CDN changes its addresses, run the script again.
+Edit `.devcontainer/allowed-domains.txt` on your laptop and rebuild the container. The firewall uses the copy inside the image, which
+the `vscode` user cannot change, so editing the file is not enough.
+
+Hosts are resolved to IP addresses when the firewall starts. If a CDN changes its addresses, run
+`sudo /usr/local/share/firewall/init-firewall.sh` again: it is safe to repeat, and if it fails before applying the new list the
+previous rules stay in place.
 
 ## Limits to know
 

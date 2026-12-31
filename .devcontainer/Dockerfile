@@ -23,7 +23,9 @@ RUN ARCH=$(dpkg --print-architecture | sed 's/amd64/x64/') \
        | tar -xJ -C /usr/local --strip-components=1 \
     && node --version
 
-# Playwright Chromium and its system libraries, shared by every user (exercise E4, Playwright MCP)
+# Playwright Chromium and its system libraries, shared by every user (exercise E4, Playwright MCP).
+# It must be the Chromium that both frontend/package-lock.json and the MCP version in .mcp.json expect: update them together,
+# because the firewall does not allow downloading another one later.
 RUN npx -y "playwright@${PLAYWRIGHT_VERSION}" install --with-deps chromium \
     && chmod -R a+rX /ms-playwright && rm -rf /root/.npm
 

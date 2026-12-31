@@ -1,7 +1,7 @@
 # Hosts the devcontainer may reach over the network (one per line).
 # GitHub's own IP ranges are added from https://api.github.com/meta, so github.com is not listed here.
 # A line starting with "?" is optional: the firewall starts even if it does not resolve.
-# After editing, rebuild the container or run: sudo /usr/local/share/firewall/init-firewall.sh
+# After editing, rebuild the container: the firewall uses the copy inside the image.
 
 # Claude Code (https://code.claude.com/docs/en/network-config)
 api.anthropic.com
